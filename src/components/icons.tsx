@@ -28,6 +28,14 @@ export const ChevronRight = () => (
   </svg>
 );
 
+/** 吹き出し（聴き取りにくいときのフレーズ） */
+export const Speech = () => (
+  <svg {...base}>
+    <path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.4a8 8 0 1 1 15.1-4.1Z" />
+    <path d="M8.5 10h7M8.5 13.2h4.5" />
+  </svg>
+);
+
 export const Logout = () => (
   <svg {...base}>
     <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" />

@@ -46,12 +46,14 @@ export interface ToastData {
   id: number;
   text: string;
   out?: boolean;
+  /** シートを開いている間は、下のボタンを隠さないよう画面の上に出す */
+  top?: boolean;
 }
 
 export function Toast({ toast }: { toast: ToastData | null }) {
   if (!toast) return null;
   return (
-    <div key={toast.id} className={`toast glass${toast.out ? ' out' : ''}`} role="status" data-testid="toast">
+    <div key={toast.id} className={`toast glass${toast.top ? ' top' : ''}${toast.out ? ' out' : ''}`} role="status" data-testid="toast">
       <span>{toast.text}</span>
     </div>
   );

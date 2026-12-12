@@ -261,6 +261,11 @@ textarea, input { font: inherit; color: inherit; -webkit-user-select: text; user
 .toast button { position: relative; z-index: 3; height: 32px; padding: 0 14px; border-radius: 99px; background: rgba(37, 138, 73, 0.12); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 30px) scale(0.9); } }
 @keyframes toastOut { to { opacity: 0; transform: translate(-50%, 20px) scale(0.95); } }
+/* シートを開いている間のお知らせは上に出し、下のボタンの邪魔をしない */
+.toast.top { top: calc(env(safe-area-inset-top) + 12px); bottom: auto; pointer-events: none; animation-name: toastInTop; }
+.toast.top.out { animation-name: toastOutTop; }
+@keyframes toastInTop { from { opacity: 0; transform: translate(-50%, -30px) scale(0.9); } }
+@keyframes toastOutTop { to { opacity: 0; transform: translate(-50%, -20px) scale(0.95); } }
 
 /* ---------- カナダワーホリ準備チェックリスト ---------- */
 .cl-head { display: flex; align-items: center; gap: 10px; }
@@ -306,10 +311,12 @@ textarea, input { font: inherit; color: inherit; -webkit-user-select: text; user
 .cl-item:active { background: rgba(118, 118, 128, 0.08); }
 .cl-check { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--todo); opacity: 0.55; transition: border-color 0.3s, background 0.3s, opacity 0.3s, transform 0.3s var(--spring); }
 .cl-check svg { width: 14px; height: 14px; color: #fff; opacity: 0; transform: scale(0.5); transition: opacity 0.2s, transform 0.3s var(--spring); }
-.cl-item[data-done='true'] .cl-check { border-color: var(--done); background: var(--done); opacity: 1; transform: scale(1.04); }
-.cl-item[data-done='true'] .cl-check svg { opacity: 1; transform: scale(1); }
+.cl-item[data-done='true'] .cl-check, .cl-step[data-done='true'] .cl-check { border-color: var(--done); background: var(--done); opacity: 1; transform: scale(1.04); }
+.cl-item[data-done='true'] .cl-check svg, .cl-step[data-done='true'] .cl-check svg { opacity: 1; transform: scale(1); }
+/* 小さなチェックがある項目の進み具合（例：3/9） */
+.cl-item-steps { flex: none; font-size: 12px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .cl-item-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.cl-item-label { font-size: 15px; line-height: 21px; word-break: break-word; transition: color 0.3s; }
+.cl-item-label { font-size: 15px; line-height: 21px; word-break: break-word; text-wrap: pretty; transition: color 0.3s; }
 .cl-item-note { font-size: 12px; line-height: 17px; color: var(--accent-ink, var(--accent)); white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .cl-item[data-done='true'] .cl-item-label { color: var(--text-3); text-decoration: line-through; text-decoration-color: var(--text-3); text-decoration-thickness: 1.3px; }
 
@@ -321,14 +328,58 @@ textarea, input { font: inherit; color: inherit; -webkit-user-select: text; user
 /* 項目のシート */
 .cl-item-more { flex: none; align-self: center; width: 18px; height: 18px; color: var(--text-3); }
 .cl-item-more svg { width: 18px; height: 18px; display: block; }
-.cl-how { max-height: 46dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 12px 14px; border-radius: 16px; background: rgba(118, 118, 128, 0.08); }
+.cl-how { max-height: min(56dvh, calc(100dvh - 360px)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 12px 14px; border-radius: 16px; background: rgba(118, 118, 128, 0.08); }
 .cl-how-title { font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 6px; }
 .cl-how-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 7px; font-size: 14px; line-height: 21px; -webkit-user-select: text; user-select: text; }
 .cl-how-steps li::marker { color: var(--accent-ink, var(--accent)); font-weight: 700; }
 .cl-how .cl-sources { margin-top: 12px; border-top-color: rgba(60, 60, 67, 0.1); }
+/* やること・フレーズの下に続く「やり方」は線で区切る */
+.cl-steps + .cl-how-block, .cl-phrases + .cl-how-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(60, 60, 67, 0.1); }
+
+/* シートの中の小さなチェック */
+.cl-steps { display: grid; gap: 1px; margin: 0 -6px; }
+.cl-steps .cl-how-title { padding: 0 6px; }
+.cl-steps-count { margin-left: 6px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; transition: color 0.3s; }
+.cl-steps-count[data-complete='true'] { color: var(--done); }
+.cl-step { width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 8px 6px; text-align: left; border-radius: 12px; transition: background 0.2s; }
+.cl-step:active { background: rgba(118, 118, 128, 0.1); }
+.cl-step .cl-check { width: 22px; height: 22px; }
+.cl-step-body { flex: 1; min-width: 0; display: grid; gap: 2px; padding-top: 1px; }
+.cl-step-label { font-size: 15px; line-height: 20px; font-weight: 600; word-break: break-word; transition: color 0.3s; }
+.cl-step-detail { font-size: 13px; line-height: 19px; color: var(--text-2); word-break: break-word; }
+.cl-step[data-done='true'] .cl-step-label { color: var(--text-3); text-decoration: line-through; text-decoration-color: var(--text-3); text-decoration-thickness: 1.3px; }
+.cl-step[data-done='true'] .cl-step-detail { color: var(--text-3); }
+
+/* 相手に見せる英語のフレーズ */
+.cl-phrases { display: grid; gap: 8px; }
+.cl-phrases .cl-how-title { margin-bottom: 0; }
+.cl-phrase { width: 100%; display: grid; gap: 4px; padding: 12px 14px; text-align: left; border-radius: 14px; background: rgba(255, 255, 255, 0.92); box-shadow: inset 0 0 0 1px rgba(37, 138, 73, 0.2), 0 1px 2px rgba(0, 0, 0, 0.04); transition: transform 0.3s var(--spring); }
+.cl-phrase:active { transform: scale(0.97); }
+.cl-phrase-en { font-size: 17px; line-height: 23px; font-weight: 700; color: var(--text); }
+.cl-phrase-ja { font-size: 12px; line-height: 17px; color: var(--text-2); }
+.cl-show {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: calc(env(safe-area-inset-top) + 28px) 28px calc(env(safe-area-inset-bottom) + 64px);
+  background: #fff;
+  cursor: pointer;
+  animation: skFade 0.25s var(--ease-out) both;
+}
+.cl-show-en { font-size: clamp(30px, 9.4vw, 46px); line-height: 1.22; font-weight: 800; letter-spacing: -0.01em; color: #000; overflow-wrap: anywhere; text-wrap: balance; }
+.cl-show-ja { font-size: 17px; line-height: 1.55; color: var(--text-2); }
+.cl-show-hint { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 22px); text-align: center; font-size: 13px; color: var(--text-3); }
+
+/* 右上の吹き出しボタン（フレーズをすぐ開く） */
+.cl-head .cl-phrase-btn { width: 40px; height: 40px; background: var(--glass-fill); color: var(--accent); }
+.cl-head .cl-phrase-btn svg { width: 21px; height: 21px; }
 .cl-sheet-head { display: grid; gap: 3px; padding: 0 2px; }
 .cl-sheet-section { font-size: 12px; font-weight: 600; color: var(--text-3); }
-.cl-sheet-label { font-size: 17px; line-height: 24px; font-weight: 700; word-break: break-word; }
+.cl-sheet-label { font-size: 17px; line-height: 24px; font-weight: 700; word-break: break-word; text-wrap: balance; }
 .btn.cl-btn-primary { color: #fff; background: var(--accent); box-shadow: 0 6px 16px -8px var(--accent); }
 .btn.cl-btn-primary svg { width: 18px; height: 18px; }
 .cl-foot { margin: 18px 4px 0; font-size: 12px; line-height: 18px; color: var(--text-3); text-align: center; }
