@@ -7,7 +7,7 @@
 - 地図・LivePocket・Airbnb のリンクは Safari で開く
 - メモ欄の内容はこの端末の中だけに保存される
 
-URL：https://canada.challenger1124kt.workers.dev
+URL：https://shiori.kansaitabi.workers.dev
 
 ## 中身
 
@@ -22,7 +22,7 @@ wrangler.jsonc          Cloudflare Workers の設定（public/ を配信する�
 
 ## デプロイ
 
-Cloudflare の Worker `canada` とこのリポジトリはつながっていて、`main` に push すると自動で反映される。
+Cloudflare の Worker `shiori`（以前の名前は `canada`）とこのリポジトリはつながっていて、`main` に push すると自動で反映される。
 
 - ビルドコマンド：`npm run build`（何もしない）
 - デプロイコマンド：`npx wrangler deploy`
@@ -35,7 +35,7 @@ Worker の名前と `wrangler.jsonc` の `name` は同じにしておく（違�
 2. 共有ボタン →「ホーム画面に追加」
 3. ホーム画面の「関西しおり」から開く
 
-前にこの URL で「カナダ準備」を使っていた端末では、最初に古い画面が出ることがある。そのときは一度閉じて開き直すとしおりに切り替わる。古い「カナダ準備」のアイコンは消して、新しく追加し直す。
+前の URL（canada.challenger1124kt.workers.dev）で追加したアイコンは消して、新しい URL から追加し直す（メモ欄も URL ごとに保存されるので引き継がれない）。
 
 ## 中身を変えたとき
 

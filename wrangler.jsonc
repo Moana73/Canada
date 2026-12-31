@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Cloudflare でこのリポジトリとつながっている Worker の名前（変えるとビルドが通らなくなる）
-  "name": "canada",
+  "name": "shiori",
   "compatibility_date": "2025-09-01",
   // ダッシュボードで追加した変数をデプロイのたびに消さない
   "keep_vars": true,
