@@ -1,6 +1,6 @@
 // 旅のしおり：電波がなくても開けるように、ページ・アイコン・フォントを保存する
 // 中身を変えたら CACHE の番号を上げる（古い保存分は自動で消える）
-const CACHE = 'shiori-v2';
+const CACHE = 'shiori-v3';
 const CORE = [
   './',
   './manifest.webmanifest',

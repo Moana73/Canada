@@ -315,6 +315,8 @@ h1 .c{display:inline-block;animation:stamp .5s var(--spring) both;animation-dela
   const AIRBNB = 'https://www.airbnb.jp/trips';
   // 移動の行（点が白抜き）。予定の名前はオレンジと黒を交互に
   const MOVE = ['s03', 's05', 's07', 's09', 's12', 's16'];
+  // 時刻が決まっている予定（飛行機・入館・開場・開演・閉館）だけ時刻を出す。ほかの時刻は並び順と「つぎ」の判定に使う目安
+  const FIXED = ['s01', 's02', 's08', 's09', 's10', 's11', 's17', 's18'];
   // [id, 日, 時刻, 予定, ひとこと, 大事な予定, 種類, 詳細[[見出し, 内容]], リンク[[名前, URL]], タグ]
   const S = [
     ['s01', 1, '7:10', '成田空港 出発', 'GK217・第3ターミナル', 1, 'plane', [['空港へ', '6:00ごろ第3ターミナルに着くのが目安。空港第2ビル駅から徒歩約10分（無料の連絡バスもあり）'], ['締切', 'オンラインチェックイン 6:35／カウンター 6:40／搭乗口 6:55'], ['手荷物', '機内持ち込みは2個・合計7kgまで（大きい方は56×36×23cm以内）']], []],
@@ -342,7 +344,7 @@ h1 .c{display:inline-block;animation:stamp .5s var(--spring) both;animation-dela
   const odo = t => [...t].map((c, j) => /\d/.test(c) ? `<span class="dg"><span class="col" style="--d:${c};--j:${j}">${digits}</span></span>` : `<span class="cl">${c}</span>`).join('');
   // 詳細もリンクもない予定は、開かない行にする
   const row = ([id, , t, ti, no, k, , det, ln, tag]) => {
-    const inner = `<span class="tm num"><span class="sr">${t}</span><span class="odo" aria-hidden="true">${odo(t)}</span></span><span class="dot" aria-hidden="true"></span>` +
+    const inner = `<span class="tm num">${FIXED.includes(id) ? `<span class="sr">${t}</span><span class="odo" aria-hidden="true">${odo(t)}</span>` : ''}</span><span class="dot" aria-hidden="true"></span>` +
       `<span class="tx"><span class="ti"><span class="nm">${ti}</span>${tag ? `<span class="tag">${tag}</span>` : ''}</span><span class="no">${no}</span></span>`;
     const head = `<li class="it${k ? ' k' : ''}${MOVE.includes(id) ? ' mv' : ''}" data-id="${id}" data-t="${t}">`;
     if (!det.length && !ln.length) return head + `<div class="row nd">${inner}<span aria-hidden="true"></span></div></li>`;

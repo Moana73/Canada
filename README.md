@@ -39,7 +39,7 @@ Worker の名前と `wrangler.jsonc` の `name` は同じにしておく（違�
 
 ## 中身を変えたとき
 
-`public/` を書き換えたら、`public/sw.js` の `CACHE = 'shiori-v2'` の番号を上げてから push する。
+`public/` を書き換えたら、`public/sw.js` の `CACHE = 'shiori-v3'` の番号を上げてから push する。
 電波があるときはいつも最新を読みに行くので、開き直せば新しい内容になる。
 
 ## 以前のアプリ
