@@ -1,4 +1,4 @@
-# 関西しおり
+# 旅のしおり
 
 2027年1月9日（土）〜10日（日）の関西旅行のしおりを、iPhone のホーム画面に置けるアプリ（PWA）にしたもの。
 
@@ -7,7 +7,7 @@
 - 地図・LivePocket・Airbnb のリンクは Safari で開く
 - メモ欄の内容はこの端末の中だけに保存される
 
-URL：https://shiori.kansaitabi.workers.dev
+URL：https://shiori.asobiconnpass.workers.dev
 
 ## 中身
 
@@ -33,13 +33,13 @@ Worker の名前と `wrangler.jsonc` の `name` は同じにしておく（違�
 
 1. URL を **Safari** で開く
 2. 共有ボタン →「ホーム画面に追加」
-3. ホーム画面の「関西しおり」から開く
+3. ホーム画面の「旅のしおり」から開く
 
 前の URL（canada.challenger1124kt.workers.dev）で追加したアイコンは消して、新しい URL から追加し直す（メモ欄も URL ごとに保存されるので引き継がれない）。
 
 ## 中身を変えたとき
 
-`public/` を書き換えたら、`public/sw.js` の `CACHE = 'shiori-v1'` の番号を上げてから push する。
+`public/` を書き換えたら、`public/sw.js` の `CACHE = 'shiori-v2'` の番号を上げてから push する。
 電波があるときはいつも最新を読みに行くので、開き直せば新しい内容になる。
 
 ## 以前のアプリ
